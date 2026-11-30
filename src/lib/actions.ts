@@ -7,6 +7,7 @@ import {
   clearStaffSession,
   clientIp,
   deviceCookie,
+  setupSecretMatches,
   deviceLabel,
   hashPassword,
   requireStaff,
@@ -22,20 +23,20 @@ import { dollarsToCents, mbpsToKbps } from "./format";
 
 export type FormState = { error: string } | null;
 
-async function callerIp() {
-  const headerStore = await headers();
-  return clientIp(headerStore.get("x-forwarded-for") ?? headerStore.get("x-real-ip"));
-}
-
 function clean(value: FormDataEntryValue | null, max: number) {
   return String(value ?? "").trim().slice(0, max);
+}
+
+async function requestIp() {
+  const headerStore = await headers();
+  return clientIp(headerStore.get("x-forwarded-for"), headerStore.get("x-real-ip"));
 }
 
 export async function redeemAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const headerStore = await headers();
   const result = await redeemCode({
     code: clean(formData.get("code"), 40),
-    ip: clientIp(headerStore.get("x-forwarded-for") ?? headerStore.get("x-real-ip")),
+    ip: clientIp(headerStore.get("x-forwarded-for"), headerStore.get("x-real-ip")),
     deviceId: await deviceCookie(),
     deviceLabel: deviceLabel(headerStore.get("user-agent")),
   });
@@ -45,7 +46,9 @@ export async function redeemAction(_prev: FormState, formData: FormData): Promis
 }
 
 export async function setupAction(_prev: FormState, formData: FormData): Promise<FormState> {
-  if (await staffExists()) return { error: "An owner already exists. Sign in instead." };
+  if (!setupSecretMatches(String(formData.get("setupCode") ?? ""))) {
+    return { error: "That setup code is wrong." };
+  }
   const name = clean(formData.get("name"), 60);
   const password = String(formData.get("password") ?? "");
   const confirm = String(formData.get("confirm") ?? "");
@@ -55,25 +58,31 @@ export async function setupAction(_prev: FormState, formData: FormData): Promise
   if (password.length < 8 || password.length > 72) return { error: "Use a password of at least 8 characters." };
   if (password !== confirm) return { error: "Those passwords do not match." };
   const id = randomUUID();
+  const passwordHash = hashPassword(password);
+  let created = false;
   try {
-    await sql(
-      `insert into staff (id, name, password_hash, role) values ($1, $2, $3, 'owner')`,
-      [id, name, hashPassword(password)],
-    );
+    created = await transaction(async (query) => {
+      await query(`lock table staff in exclusive mode`);
+      const rows = await query<{ count: number }>(`select count(*)::int as count from staff where role = 'owner'`);
+      if (Number(rows[0]?.count ?? 0) > 0) return false;
+      await query(
+        `insert into staff (id, name, password_hash, role) values ($1, $2, $3, 'owner')`,
+        [id, name, passwordHash],
+      );
+      await query(`update app_settings set business_name = $1, support_note = $2 where id = 1`, [business, support]);
+      return true;
+    });
   } catch {
     return { error: "An owner already exists. Sign in instead." };
   }
-  await sql(
-    `update app_settings set business_name = $1, support_note = $2 where id = 1`,
-    [business, support],
-  );
+  if (!created) return { error: "An owner already exists. Sign in instead." };
   await setStaffSession(id);
   redirect("/desk");
 }
 
 export async function loginAction(_prev: FormState, formData: FormData): Promise<FormState> {
   if (!(await staffExists())) redirect("/desk/setup");
-  const bucket = `login:${await callerIp()}`;
+  const bucket = `login:${await requestIp()}`;
   if ((await countAttempts(bucket)) >= 8) {
     return { error: "Too many sign-in attempts. Wait a few minutes." };
   }

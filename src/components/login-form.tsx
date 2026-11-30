@@ -41,6 +41,10 @@ export function SetupForm() {
         </p>
       ) : null}
       <div className="space-y-1.5">
+        <Label htmlFor="setupCode">Setup code</Label>
+        <Input id="setupCode" name="setupCode" type="password" autoComplete="off" required minLength={8} className="h-11" />
+      </div>
+      <div className="space-y-1.5">
         <Label htmlFor="owner">Your name</Label>
         <Input id="owner" name="name" autoComplete="name" required className="h-11" />
       </div>

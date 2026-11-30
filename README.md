@@ -19,20 +19,15 @@ npm run lint
 npm run build
 ```
 
-With no `DATABASE_URL`, data stays in memory and starts again from the sample tokens when the server restarts. A published copy uses its own Postgres database.
+With no `DATABASE_URL`, data stays in memory and starts empty of tokens when the server restarts. A published copy uses its own Postgres database. Packages are seeded. Tokens are not.
 
 ## Try the portal
 
-Open the home page. Three sample tokens are printed there:
-
-- `LP-7K4M-9Q2P` and `LP-M8NP-4R7K` — Quick Connect, 1 hour, $0.50
-- `LP-2Q9H-K3WD` — Daily Connect, 24 hours, $1.50
-
-Enter one. The session page shows the time left. Enter the same code again and the clock does not restart. Disable those sample codes before you attach a live router.
+Open the home page, pick a pass, and enter a token the attendant printed. The session page shows the time left. Enter the same code again and the clock does not restart.
 
 ## Open the desk
 
-There is no default password. The first visit to **Attendant** asks you to create the owner. After that, the desk can:
+Set `DESK_SETUP_SECRET` to a private code of at least 8 characters before anyone can create the owner. The first visit to **Attendant** asks for that code and then a password. There is no default password. After that, the desk can:
 
 - edit package price, speed, and device limit
 - generate up to 100 random tokens, print them, or export CSV
@@ -45,7 +40,7 @@ There is no default password. The first visit to **Attendant** asks you to creat
 | Method | Path | Purpose |
 | --- | --- | --- |
 | `GET` | `/api/packages` | Active packages and prices |
-| `POST` | `/api/vouchers/redeem` | Body `{ "code": "LP-7K4M-9Q2P" }` |
+| `POST` | `/api/vouchers/redeem` | Body `{ "code": "LP-XXXX-XXXX" }` |
 | `GET` | `/api/sessions/me` | The session cookie for this browser |
 
 Redeem errors are sentences, not status-code names: token not found, already used, expired, disabled, too many devices, payment not confirmed, hotspot did not grant access.

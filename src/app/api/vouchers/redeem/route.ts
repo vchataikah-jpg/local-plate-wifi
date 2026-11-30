@@ -17,7 +17,7 @@ export async function POST(request: Request) {
       : "";
   const result = await redeemCode({
     code: code.slice(0, 40),
-    ip: clientIp(request.headers.get("x-forwarded-for")),
+    ip: clientIp(request.headers.get("x-forwarded-for"), request.headers.get("x-real-ip")),
     deviceId: await deviceCookie(),
     deviceLabel: deviceLabel(request.headers.get("user-agent")),
   });

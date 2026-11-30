@@ -125,10 +125,32 @@ export async function deviceCookie(): Promise<string> {
   return id;
 }
 
-export function clientIp(header: string | null): string {
-  const first = (header ?? "").split(",")[0]?.trim() ?? "";
-  if (!/^[0-9a-fA-F:.]{3,64}$/.test(first)) return "local";
-  return first;
+const IP_ADDRESS = /^[0-9a-fA-F:.]{3,64}$/;
+
+export function setupSecretConfigured(): boolean {
+  return (process.env.DESK_SETUP_SECRET ?? "").trim().length >= 8;
+}
+
+export function setupSecretMatches(given: string): boolean {
+  const expected = (process.env.DESK_SETUP_SECRET ?? "").trim();
+  const offered = given.trim();
+  if (expected.length < 8 || offered.length < 8 || offered.length > 200) return false;
+  const left = Buffer.from(offered);
+  const right = Buffer.from(expected);
+  if (left.length !== right.length) return false;
+  return timingSafeEqual(left, right);
+}
+
+export function clientIp(forwardedFor: string | null, realIp?: string | null): string {
+  const forwarded = (forwardedFor ?? "")
+    .split(",")
+    .map((part) => part.trim())
+    .filter((part) => IP_ADDRESS.test(part));
+  const pinned = forwarded.at(-1);
+  if (pinned) return pinned;
+  const real = (realIp ?? "").trim();
+  if (IP_ADDRESS.test(real)) return real;
+  return "local";
 }
 
 export function deviceLabel(userAgent: string | null): string {

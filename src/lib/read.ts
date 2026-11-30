@@ -75,16 +75,6 @@ export async function listLocations() {
   );
 }
 
-export async function sampleTokens() {
-  return sql<{ code: string; name: string; duration_minutes: number }>(
-    `select v.code, p.name, p.duration_minutes
-     from vouchers v
-     join packages p on p.id = v.package_id
-     where v.status = 'available' and v.batch_id = 'batch_seed'
-     order by p.duration_minutes, v.code`,
-  );
-}
-
 export async function rememberSweep() {
   await transaction((query) => sweepExpired(query, new Date()));
 }

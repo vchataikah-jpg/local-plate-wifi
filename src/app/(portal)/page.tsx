@@ -2,18 +2,13 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { defaultSsid } from "@/lib/brand";
 import { formatMoney, mbpsLabel } from "@/lib/format";
-import { listLocations, listPackages, sampleTokens, settings } from "@/lib/read";
+import { listLocations, listPackages, settings } from "@/lib/read";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Get connected" };
 
 export default async function HomePage() {
-  const [packages, place, brand, samples] = await Promise.all([
-    listPackages(true),
-    listLocations(),
-    settings(),
-    sampleTokens(),
-  ]);
+  const [packages, place, brand] = await Promise.all([listPackages(true), listLocations(), settings()]);
   const spot = place[0];
 
   return (
@@ -83,19 +78,6 @@ export default async function HomePage() {
           <Link href="/enter" className={cn(buttonVariants({ variant: "outline" }), "mt-3 h-11 w-full")}>
             Enter a token
           </Link>
-          {samples.length > 0 ? (
-            <div className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-950">
-              <p className="font-medium">Sample tokens for this trial</p>
-              <ul className="mt-2 space-y-1 font-mono">
-                {samples.map((token) => (
-                  <li key={token.code}>
-                    {token.code} · {token.name}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-xs">Disable these before a live router is connected.</p>
-            </div>
-          ) : null}
         </div>
       </section>
     </div>
