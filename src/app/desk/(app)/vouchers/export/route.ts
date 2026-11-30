@@ -29,7 +29,7 @@ export async function GET() {
   return new Response([header, ...lines].join("\n"), {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": "attachment; filename=\"wifihub-tokens.csv\"",
+      "content-disposition": "attachment; filename=\"local-plate-tokens.csv\"",
     },
   });
 }

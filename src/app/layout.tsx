@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { brandName } from "@/lib/brand";
 import "./globals.css";
 
 const source = Source_Sans_3({
@@ -14,8 +15,8 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "WiFiHub",
-    template: "%s · WiFiHub",
+    default: brandName,
+    template: `%s · ${brandName}`,
   },
   description: "Buy a token, enter it, and get online. Time starts when the token is first used.",
 };

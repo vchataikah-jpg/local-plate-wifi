@@ -1,6 +1,7 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { brandName, supportNote } from "./brand";
 import { sql } from "./db";
 
 const STAFF_COOKIE = "wh_staff";
@@ -45,9 +46,9 @@ export async function signingKey(): Promise<string> {
   } else {
     await sql(
       `insert into app_settings (id, business_name, currency, support_note, session_key)
-       values (1, 'WiFiHub', 'USD', 'Ask the attendant at the WiFiHub desk.', $1)
+       values (1, $2, 'USD', $3, $1)
        on conflict (id) do update set session_key = coalesce(app_settings.session_key, excluded.session_key)`,
-      [key],
+      [key, brandName, supportNote],
     );
   }
   const again = await sql<{ session_key: string }>(`select session_key from app_settings where id = 1`);

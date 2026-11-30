@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { defaultSsid } from "@/lib/brand";
 import { formatMoney, mbpsLabel } from "@/lib/format";
 import { listLocations, listPackages, sampleTokens, settings } from "@/lib/read";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,7 @@ export default async function HomePage() {
           Internet by the hour, from the desk beside you.
         </h1>
         <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-          Join <span className="text-foreground">{spot?.ssid ?? "WiFiHub — Get Connected"}</span>. Ask the attendant for a token, enter it, and the clock starts then. Not when the card was printed.
+          Join <span className="text-foreground">{spot?.ssid ?? defaultSsid}</span>. Ask the attendant for a token, enter it, and the clock starts then. Not when the card was printed.
         </p>
         <dl className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6">
           <div>

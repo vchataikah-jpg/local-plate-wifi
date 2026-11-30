@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { defaultSsid } from "@/lib/brand";
 import { listLocations, settings } from "@/lib/read";
 
 export const metadata = { title: "Help" };
 
 const steps = [
-  ["Join the network", "On your phone, open Wi-Fi and choose the WiFiHub name. There is no Wi-Fi password. Internet stays closed until a token is accepted."],
+  ["Join the network", `On your phone, open Wi-Fi and choose ${defaultSsid}. There is no Wi-Fi password. Internet stays closed until a token is accepted.`],
   ["Open this page", "The portal should appear on its own. If it does not, ask the attendant for the portal link."],
   ["Get a token", "Tell the attendant which pass you want and pay them. You do not need an account."],
   ["Enter the code", "Type the code exactly as printed. A rejected code says why, in plain language."],
@@ -21,7 +22,7 @@ export default async function HelpPage() {
       <p className="text-sm tracking-[0.16em] text-primary uppercase">Help</p>
       <h1 className="mt-2 font-heading text-4xl tracking-tight">Getting online</h1>
       <p className="mt-3 text-muted-foreground">
-        Network: {spot?.ssid ?? "WiFiHub — Get Connected"}
+        Network: {spot?.ssid ?? defaultSsid}
         {spot ? ` · ${spot.city}` : ""}.
       </p>
       <ol className="mt-8 space-y-4">

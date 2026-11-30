@@ -23,22 +23,24 @@ export const ERRORS: Record<RedeemError, string> = {
   rate_limited: "Too many attempts. Wait a few minutes and try again.",
 };
 
+export const CODE_PREFIX = "LP";
+
 export function generateCode(bytes: Uint8Array = randomBytes(8)): string {
   let body = "";
   for (let index = 0; index < 8; index += 1) {
     body += CODE_ALPHABET[bytes[index % bytes.length] % CODE_ALPHABET.length];
   }
-  return `WH-${body.slice(0, 4)}-${body.slice(4)}`;
+  return `${CODE_PREFIX}-${body.slice(0, 4)}-${body.slice(4)}`;
 }
 
 export function normalizeCode(input: string): string {
   const cleaned = input.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 24);
-  const body = cleaned.startsWith("WH") ? cleaned.slice(2) : cleaned;
+  const body = cleaned.startsWith(CODE_PREFIX) ? cleaned.slice(CODE_PREFIX.length) : cleaned;
   if (body.length !== 8) return cleaned.slice(0, 32);
-  return `WH-${body.slice(0, 4)}-${body.slice(4)}`;
+  return `${CODE_PREFIX}-${body.slice(0, 4)}-${body.slice(4)}`;
 }
 
 export function maskCode(code: string): string {
   const tail = code.replace(/[^A-Z0-9]/gi, "").slice(-4);
-  return `WH-····-${tail}`;
+  return `${CODE_PREFIX}-····-${tail}`;
 }

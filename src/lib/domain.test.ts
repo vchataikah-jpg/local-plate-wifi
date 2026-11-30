@@ -186,13 +186,13 @@ test("voucher clock starts once, reconnects, and fails closed", async () => {
     assert.equal(batch.codes.length, 3);
     assert.equal(new Set(batch.codes).size, 3);
     for (const code of batch.codes) {
-      assert.match(code, /^WH-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+      assert.match(code, /^LP-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
     }
   }
 
   const missing = await transaction((query) =>
     activateVoucher(query, {
-      code: "WH-ZZZZ-ZZZZ",
+      code: "LP-ZZZZ-ZZZZ",
       deviceId: "phone-a",
       deviceLabel: "Phone",
       now,

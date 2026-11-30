@@ -17,6 +17,7 @@ import {
 } from "./auth";
 import { sql, transaction } from "./db";
 import { countAttempts, recordAttempt, redeemCode, runDisable, runDisconnect, runExpire, runGenerate, runSale } from "./domain";
+import { brandName, supportNote } from "./brand";
 import { dollarsToCents, mbpsToKbps } from "./format";
 
 export type FormState = { error: string } | null;
@@ -48,8 +49,8 @@ export async function setupAction(_prev: FormState, formData: FormData): Promise
   const name = clean(formData.get("name"), 60);
   const password = String(formData.get("password") ?? "");
   const confirm = String(formData.get("confirm") ?? "");
-  const business = clean(formData.get("business"), 60) || "WiFiHub";
-  const support = clean(formData.get("support"), 240) || "Ask the attendant at the WiFiHub desk.";
+  const business = clean(formData.get("business"), 60) || brandName;
+  const support = clean(formData.get("support"), 240) || supportNote;
   if (name.length < 2) return { error: "Enter your name." };
   if (password.length < 8 || password.length > 72) return { error: "Use a password of at least 8 characters." };
   if (password !== confirm) return { error: "Those passwords do not match." };

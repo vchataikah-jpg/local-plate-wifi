@@ -78,7 +78,7 @@ export default async function SalesPage({
         </label>
         <label className="text-sm">
           Specific code, optional
-          <Input name="code" placeholder="WH-····" className="mt-1 h-11 uppercase" />
+          <Input name="code" placeholder="LP-····" className="mt-1 h-11 uppercase" />
         </label>
         <label className="text-sm sm:col-span-2">
           Note

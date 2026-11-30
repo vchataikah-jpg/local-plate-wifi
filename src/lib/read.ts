@@ -1,3 +1,4 @@
+import { brandName, supportNote } from "./brand";
 import { transaction, sql } from "./db";
 import { sweepExpired } from "./domain";
 import { asIso, asNumber, harareDayStart, harareMonthStart, harareWeekStart } from "./format";
@@ -61,9 +62,9 @@ export async function settings() {
   );
   return (
     rows[0] ?? {
-      business_name: "WiFiHub",
+      business_name: brandName,
       currency: "USD",
-      support_note: "Ask the attendant at the WiFiHub desk.",
+      support_note: supportNote,
     }
   );
 }

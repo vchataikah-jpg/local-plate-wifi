@@ -8,10 +8,10 @@ test("voucher codes avoid lookalike characters and stay grouped", () => {
   assert.equal(CODE_ALPHABET.includes("1"), false);
   assert.equal(CODE_ALPHABET.includes("I"), false);
   const code = generateCode(Uint8Array.from([0, 31, 10, 20, 5, 8, 15, 30]));
-  assert.match(code, /^WH-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/);
-  assert.equal(normalizeCode(" wh-7k4m-9q2p "), "WH-7K4M-9Q2P");
-  assert.equal(normalizeCode("wh7k4m9q2p"), "WH-7K4M-9Q2P");
-  assert.equal(maskCode("WH-7K4M-9Q2P"), "WH-····-9Q2P");
+  assert.match(code, /^LP-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/);
+  assert.equal(normalizeCode(" lp-7k4m-9q2p "), "LP-7K4M-9Q2P");
+  assert.equal(normalizeCode("lp7k4m9q2p"), "LP-7K4M-9Q2P");
+  assert.equal(maskCode("LP-7K4M-9Q2P"), "LP-····-9Q2P");
 });
 
 test("customer errors stay in plain language", () => {

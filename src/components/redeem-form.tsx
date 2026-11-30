@@ -20,7 +20,7 @@ export function RedeemForm({ preset = "" }: { preset?: string }) {
           autoCapitalize="characters"
           spellCheck={false}
           defaultValue={preset}
-          placeholder="WH-7K4M-9Q2P"
+          placeholder="LP-7K4M-9Q2P"
           aria-invalid={state?.error ? true : undefined}
           className="mt-1.5 h-14 text-center font-heading text-xl tracking-[0.18em] uppercase"
         />

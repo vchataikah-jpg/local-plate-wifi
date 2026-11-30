@@ -74,7 +74,7 @@ export default async function SessionPage() {
             </div>
           </dl>
           <p className="mt-6 text-sm text-muted-foreground">
-            This trial records the session in WiFiHub and keeps the speed and timeout a MikroTik router would enforce
+            This trial records the session for {brand.business_name} and keeps the speed and timeout a MikroTik router would enforce
             {session.rateLimit ? ` (${session.rateLimit})` : ""}. Reconnecting does not restart the clock.
           </p>
           <Link href="/enter" className={cn(buttonVariants({ variant: "outline" }), "mt-4 h-11 w-full")}>

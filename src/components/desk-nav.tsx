@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logoutAction } from "@/lib/actions";
+import { brandName } from "@/lib/brand";
 
 const links = [
   ["/desk", "Today"],
@@ -20,7 +21,7 @@ export function DeskNav({ name }: { name: string }) {
     <div className="bg-[#10233f] text-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/desk" className="font-heading text-xl tracking-tight">
-          WiFiHub desk
+          {brandName}
         </Link>
         <div className="flex items-center gap-3 text-sm">
           <span className="hidden text-white/70 sm:inline">{name}</span>

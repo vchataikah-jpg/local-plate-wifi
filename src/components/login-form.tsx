@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { loginAction, setupAction, type FormState } from "@/lib/actions";
+import { brandName, supportNote } from "@/lib/brand";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -45,11 +46,11 @@ export function SetupForm() {
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="business">Business name</Label>
-        <Input id="business" name="business" defaultValue="WiFiHub" className="h-11" />
+        <Input id="business" name="business" defaultValue={brandName} className="h-11" />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="support">Note customers will see</Label>
-        <Input id="support" name="support" defaultValue="Ask the attendant at the WiFiHub desk." className="h-11" />
+        <Input id="support" name="support" defaultValue={supportNote} className="h-11" />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="password">Password</Label>

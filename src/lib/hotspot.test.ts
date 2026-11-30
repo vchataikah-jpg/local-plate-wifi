@@ -6,7 +6,7 @@ test("wall-clock remainder becomes a MikroTik session timeout", () => {
   const now = new Date("2026-11-26T06:00:00.000Z");
   const expiresAt = new Date("2026-11-26T07:00:00.000Z");
   const accept = accessAccept({
-    code: "WH-7K4M-9Q2P",
+    code: "LP-7K4M-9Q2P",
     downloadKbps: 3000,
     uploadKbps: 1000,
     expiresAt,
