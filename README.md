@@ -2,7 +2,7 @@
 
 Local Plate WiFi is the token desk for the hotspot at Local Plate. A customer joins the network, asks the attendant for a token, and enters the code. The clock starts at that moment and keeps running if the phone disconnects. The attendant changes prices, prints tokens, records cash or a checked mobile payment, and sees who is online.
 
-How this came about is written in [docs/how-this-came-about.md](docs/how-this-came-about.md).
+How this came about is written in [docs/how-this-came-about.md](docs/how-this-came-about.md). The languages, tools, and skills are in [docs/how-i-created-local-plate-wifi.pdf](docs/how-i-created-local-plate-wifi.pdf).
 
 Starlink is only the upstream link. A hotspot router is what should open and close access. This trial grants sessions inside the app and stores the MikroTik values a RADIUS Access-Accept would send: `Session-Timeout`, `Mikrotik-Rate-Limit`, and `Simultaneous-Use`. Set `WIFIHUB_HOTSPOT=radius` when a router is connected. Until then the app refuses to pretend a real router said yes, unless it is left on the simulated hotspot (the default).
 
