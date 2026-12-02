@@ -3,6 +3,9 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { brandName, supportNote } from "./brand";
 import { sql } from "./db";
+import { setupSecretConfigured, setupSecretMatches } from "./setup-code";
+
+export { setupSecretConfigured, setupSecretMatches };
 
 const STAFF_COOKIE = "wh_staff";
 const GUEST_COOKIE = "wh_guest";
@@ -126,20 +129,6 @@ export async function deviceCookie(): Promise<string> {
 }
 
 const IP_ADDRESS = /^[0-9a-fA-F:.]{3,64}$/;
-
-export function setupSecretConfigured(): boolean {
-  return (process.env.DESK_SETUP_SECRET ?? "").trim().length >= 8;
-}
-
-export function setupSecretMatches(given: string): boolean {
-  const expected = (process.env.DESK_SETUP_SECRET ?? "").trim();
-  const offered = given.trim();
-  if (expected.length < 8 || offered.length < 8 || offered.length > 200) return false;
-  const left = Buffer.from(offered);
-  const right = Buffer.from(expected);
-  if (left.length !== right.length) return false;
-  return timingSafeEqual(left, right);
-}
 
 export function clientIp(forwardedFor: string | null, realIp?: string | null): string {
   const forwarded = (forwardedFor ?? "")

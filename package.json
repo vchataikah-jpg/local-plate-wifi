@@ -7,7 +7,7 @@
     "build": "next build && node scripts/migrate.mjs",
     "start": "next start -H 0.0.0.0 -p 3847",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/codes.test.ts src/lib/hotspot.test.ts src/lib/domain.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/codes.test.ts src/lib/hotspot.test.ts src/lib/setup-code.test.ts src/lib/domain.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

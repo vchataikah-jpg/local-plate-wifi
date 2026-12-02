@@ -36,7 +36,7 @@ The price is copied onto the token at the moment it is created. Changing the pri
 
 ## What the desk is for
 
-The attendant desk is separate from the guest page. The first person to open it must enter a private setup code and then choose a password. There is no default password, and the desk does not create an owner for whoever arrives first on the internet.
+The attendant desk is separate from the guest page. The first person to open it must enter the setup code `@2026localplate` and then choose a password. There is no default password, and the desk does not create an owner for whoever arrives first on the internet.
 
 From the desk the attendant can:
 

@@ -29,7 +29,7 @@ Open the home page, pick a pass, and enter a token the attendant printed. The se
 
 ## Open the desk
 
-Set `DESK_SETUP_SECRET` to a private code of at least 8 characters before anyone can create the owner. The first visit to **Attendant** asks for that code and then a password. There is no default password. After that, the desk can:
+The first visit to **Attendant** asks for the setup code `@2026localplate`, then a password you choose. There is no default owner password. After an owner exists, later visits use that password. The desk can:
 
 - edit package price, speed, and device limit
 - generate up to 100 random tokens, print them, or export CSV
