@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AboutButton } from "@/components/about-button";
 import { logoutAction } from "@/lib/actions";
 import { brandName } from "@/lib/brand";
 
@@ -26,7 +25,6 @@ export function DeskNav({ name }: { name: string }) {
         </Link>
         <div className="flex items-center gap-3 text-sm">
           <span className="hidden text-white/70 sm:inline">{name}</span>
-          <AboutButton tone="dark" />
           <form action={logoutAction}>
             <button type="submit" className="rounded-full border border-white/20 px-3 py-1 hover:bg-white/10">
               Sign out
